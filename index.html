@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGCSE Biology | Modern Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Aurora Background Animation */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: 
+                radial-gradient(at 40% 20%, hsla(28,100%,74%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsla(189,100%,56%,1) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, hsla(355,100%,93%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, hsla(340,100%,76%,1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(22,100%,77%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 100%, hsla(242,100%,70%,1) 0px, transparent 50%),
+                radial-gradient(at 0% 0%, hsla(343,100%,76%,1) 0px, transparent 50%);
+            background-size: 200% 200%;
+            animation: aurora 15s ease infinite;
+        }
+
+        @keyframes aurora {
+            0%{background-position:0% 50%}
+            50%{background-position:100% 50%}
+            100%{background-position:0% 50%}
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* Formula Triangle Styles */
+        .triangle-container {
+            filter: drop-shadow(0 10px 15px rgba(59, 130, 246, 0.2));
+            transition: transform 0.3s ease;
+        }
+        .triangle-container:hover {
+            transform: scale(1.02);
+        }
+        .triangle-shape {
+            width: 260px;
+            height: 225px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+            display: flex;
+            flex-direction: column;
+            margin: 0 auto;
+        }
+        .t-top {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 5px;
+            border-bottom: 4px solid #3b82f6;
+        }
+        .t-bottom {
+            flex: 1;
+            width: 100%;
+            display: flex;
+        }
+        .t-cell {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding-bottom: 12px;
+            position: relative;
+        }
+        .t-divider {
+            width: 4px;
+            background: #3b82f6;
+            height: 100%;
+        }
+        .f-var {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e40af;
+            line-height: 1;
+        }
+        .f-desc {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6b7280;
+            position: absolute;
+        }
+
+        /* Diagram Styles */
+        .diagram-container svg {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+        }
+        .organelle-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            fill: #4b5563;
+            font-weight: 600;
+        }
+        .diagram-line {
+            stroke: #9ca3af;
+            stroke-width: 1.5;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modern-tab {
+            position: relative;
+        }
+        .modern-tab.active {
+            color: #2563eb;
+        }
+        .modern-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2563eb;
+            transition: width 0.3s ease;
+        }
+        .modern-tab.active::after {
+            width: 100%;
+        }
+        
+        /* Custom List Styles for MRS GREN */
+        .mrs-gren-list li {
+            display: flex;
+            align-items: flex-start;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .mrs-gren-list li:last-child {
+            border-bottom: none;
+        }
+        .mrs-gren-letter {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #2563eb;
+            width: 30px;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body class="light-mode min-h-screen flex flex-col">
+
+    <div class="aurora-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="glass-card sticky top-4 mx-4 sm:mx-auto max-w-7xl rounded-2xl z-50 mt-4">
+        <div class="px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                    <i class="fas fa-dna text-lg"></i>
+                </div>
+                <span class="font-bold text-xl text-gray-800 tracking-tight hidden sm:block" style="font-family: 'Space Grotesk'">BioMaster <span class="text-blue-600">IGCSE</span></span>
+            </div>
+            <button onclick="toggleLanguage()" class="group relative px-5 py-2.5 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
+                <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-50 to-indigo-50 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="relative flex items-center gap-2">
+                    <i class="fas fa-globe text-blue-600"></i>
+                    <span id="lang-btn-text" class="font-medium text-gray-700 text-sm">English</span>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <!-- Tabs -->
+        <div class="mb-10 overflow-x-auto pb-2 scrollbar-hide">
+            <div class="flex gap-8 min-w-max border-b border-gray-200/50 px-2" id="topic-tabs"></div>
+        </div>
+
+        <!-- Dynamic Area -->
+        <div id="content-area" class="min-h-[400px]"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-6 text-center text-gray-500 text-sm glass-card mx-4 mb-4 rounded-xl">
+        <p id="footer-text">Designed for aesthetic learning</p>
+    </footer>
+
+    <script>
+        // --- SVG DIAGRAMS ---
+        const svgAnimal = `
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50,150 Q50,50 200,50 Q350,50 350,150 Q350,250 200,250 Q50,250 50,150 Z" fill="#e0f2fe" stroke="#3b82f6" stroke-width="3"/>
+            <circle cx="200" cy="150" r="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+            <circle cx="200" cy="150" r="10" fill="#1d4ed8" opacity="0.5"/>
+            <g transform="translate(120, 100) rotate(-30)">
+                <ellipse cx="0" cy="0" rx="20" ry="10" fill="#fecaca" stroke="#ef4444" stroke-width="1.5"/>
+                <path d="M-15,0 Q-5,-5 0,0 T15,0" fill="none" stroke="#ef4444" stroke-width="1"/>
+            </g>
+            <g transform="translate(280, 180) rotate(15)">
+                <ellipse cx="0" cy="0" rx="20" ry="10" fill="#fecaca" stroke="#ef4444" stroke-width="1.5"/>
+                <path d="M-15,0 Q-5,-5 0,0 T15,0" fill="none" stroke="#ef4444" stroke-width="1"/>
+            </g>
+            <circle cx="100" cy="180" r="2" fill="#1f2937"/>
+            <circle cx="120" cy="200" r="2" fill="#1f2937"/>
+            <circle cx="260" cy="100" r="2" fill="#1f2937"/>
+            <circle cx="300" cy="140" r="2" fill="#1f2937"/>
+            <text x="200" y="155" text-anchor="middle" class="organelle-label" style="font-size:10px">Nucleus</text>
+            <text x="350" y="150" text-anchor="start" class="organelle-label">Cell Membrane</text>
+            <line x1="345" y1="145" x2="320" y2="145" class="diagram-line"/>
+            <text x="280" y="200" text-anchor="start" class="organelle-label">Mitochondria</text>
+        </svg>`;
+
+        const svgPlant = `
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <rect x="80" y="40" width="240" height="220" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="6"/>
+            <rect x="90" y="50" width="220" height="200" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+            <rect x="130" y="80" width="140" height="120" rx="20" fill="#bae6fd" stroke="#0ea5e9" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="130" cy="220" r="25" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+            <ellipse cx="110" cy="70" rx="15" ry="8" fill="#86efac" stroke="#15803d" stroke-width="1"/>
+            <ellipse cx="290" cy="70" rx="15" ry="8" fill="#86efac" stroke="#15803d" stroke-width="1"/>
+            <ellipse cx="290" cy="230" rx="15" ry="8" fill="#86efac" stroke="#15803d" stroke-width="1"/>
+            <text x="330" y="60" text-anchor="start" class="organelle-label">Cell Wall</text>
+            <line x1="325" y1="55" x2="300" y2="55" class="diagram-line"/>
+            <text x="180" y="140" text-anchor="middle" class="organelle-label" style="font-size:10px">Vacuole</text>
+            <text x="320" y="235" text-anchor="start" class="organelle-label">Chloroplast</text>
+        </svg>`;
+
+        const svgBacteria = `
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <path d="M330,150 Q360,130 380,150 T420,150" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <rect x="70" y="100" width="260" height="100" rx="50" fill="#ffedd5" stroke="#d97706" stroke-width="4"/>
+            <path d="M150,150 Q160,130 180,150 T210,140 T240,160 T200,170" fill="none" stroke="#9333ea" stroke-width="2"/>
+            <circle cx="120" cy="130" r="8" fill="none" stroke="#9333ea" stroke-width="1.5"/>
+            <circle cx="280" cy="170" r="6" fill="none" stroke="#9333ea" stroke-width="1.5"/>
+            <text x="200" y="85" text-anchor="middle" class="organelle-label">Prokaryotic (No Nucleus)</text>
+            <text x="200" y="155" text-anchor="middle" class="organelle-label" style="font-size:10px; fill:#6b21a8">DNA Loop</text>
+            <text x="50" y="150" text-anchor="end" class="organelle-label">Cell Wall</text>
+            <line x1="55" y1="145" x2="75" y2="145" class="diagram-line"/>
+        </svg>`;
+
+        const data = {
+            en: {
+                langBtn: "Tiếng Việt",
+                footer: "Created for IGCSE Cambridge Biology",
+                topics: [
+                    {
+                        id: "life",
+                        title: "1. Life Processes",
+                        icon: "fa-heart-pulse",
+                        content: `
+                            <div class="grid md:grid-cols-2 gap-8 fade-in-up">
+                                <div class="glass-card p-8 rounded-3xl">
+                                    <h2 class="text-3xl font-bold text-blue-600 mb-6 font-grotesk">MRS GREN</h2>
+                                    <ul class="mrs-gren-list text-gray-700">
+                                        <li><span class="mrs-gren-letter">M</span><span><strong>Movement:</strong> Changing position or place.</span></li>
+                                        <li><span class="mrs-gren-letter">R</span><span><strong>Respiration:</strong> Chemical reactions breaking down nutrients to release energy.</span></li>
+                                        <li><span class="mrs-gren-letter">S</span><span><strong>Sensitivity:</strong> Detecting and responding to environmental changes.</span></li>
+                                        <li><span class="mrs-gren-letter">G</span><span><strong>Growth:</strong> Permanent increase in size and dry mass.</span></li>
+                                        <li><span class="mrs-gren-letter">R</span><span><strong>Reproduction:</strong> Making more of the same kind of organism.</span></li>
+                                        <li><span class="mrs-gren-letter">E</span><span><strong>Excretion:</strong> Removal of toxic waste products (e.g., CO₂, urea).</span></li>
+                                        <li><span class="mrs-gren-letter">N</span><span><strong>Nutrition:</strong> Taking in materials for energy, growth and development.</span></li>
+                                    </ul>
+                                </div>
+                                <div class="glass-card p-8 rounded-3xl border-l-8 border-red-400">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2"><i class="fas fa-virus text-red-500"></i> Are Viruses Alive?</h3>
+                                    <p class="text-gray-700 font-medium">Generally considered <span class="text-red-600 font-bold">NOT living</span> because:</p>
+                                    <ul class="list-disc ml-5 mt-4 text-gray-600 space-y-2">
+                                        <li>They cannot reproduce on their own (must hijack a host cell).</li>
+                                        <li>They do not respire, grow, or excrete waste.</li>
+                                        <li>They do not need nutrition.</li>
+                                    </ul>
+                                </div>
+                            </div>`
+                    },
+                    {
+                        id: "structure",
+                        title: "2. Cell Structure",
+                        icon: "fa-dna",
+                        content: `
+                            <div class="space-y-10 fade-in-up">
+                                <!-- Eukaryotic -->
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                                        <i class="fas fa-layer-group text-blue-500"></i> Eukaryotic Cells
+                                    </h3>
+                                    <div class="glass-card p-6 rounded-3xl mb-6">
+                                        <h4 class="font-bold text-blue-600 mb-4">Common Organelles (Animal & Plant)</h4>
+                                        <ul class="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+                                            <li><strong>Nucleus:</strong> Contains genetic material (DNA), controls cell activities.</li>
+                                            <li><strong>Cytoplasm:</strong> Jelly-like substance, site of chemical reactions.</li>
+                                            <li><strong>Cell Membrane:</strong> Controls movement of substances in and out.</li>
+                                            <li><strong>Mitochondria:</strong> Site of aerobic respiration (releases energy).</li>
+                                            <li><strong>Ribosomes:</strong> Site of protein synthesis.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="grid md:grid-cols-2 gap-8">
+                                        <div class="glass-card p-6 rounded-3xl text-center">
+                                            <h4 class="font-bold text-blue-600 mb-4">Animal Cell</h4>
+                                            <div class="diagram-container mb-4">${svgAnimal}</div>
+                                            <p class="text-sm text-gray-500">Only has the common organelles listed above.</p>
+                                        </div>
+                                        <div class="glass-card p-6 rounded-3xl text-center border-green-200 border-2">
+                                            <h4 class="font-bold text-green-600 mb-4">Plant Cell</h4>
+                                            <div class="diagram-container mb-4">${svgPlant}</div>
+                                            <div class="text-left text-sm bg-green-50 p-3 rounded-xl">
+                                                <p class="font-bold text-green-800 mb-2">Extra features:</p>
+                                                <ul class="list-disc ml-4 text-green-900 space-y-1">
+                                                    <li><strong>Cell Wall:</strong> Made of cellulose, supports the cell.</li>
+                                                    <li><strong>Chloroplasts:</strong> Contain chlorophyll for photosynthesis.</li>
+                                                    <li><strong>Permanent Vacuole:</strong> Contains cell sap, maintains turgor pressure.</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Prokaryotic -->
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                                        <i class="fas fa-capsules text-orange-500"></i> Prokaryotic Cells (Bacteria)
+                                    </h3>
+                                    <div class="glass-card p-6 rounded-3xl max-w-2xl mx-auto text-center">
+                                        <h4 class="font-bold text-orange-600 mb-4">Bacterial Cell Structure</h4>
+                                        <div class="diagram-container mb-4">${svgBacteria}</div>
+                                        <ul class="text-left text-sm text-gray-600 space-y-2 max-w-md mx-auto list-disc">
+                                            <li><strong>No Nucleus:</strong> Genetic material is a single circular DNA loop floating in cytoplasm.</li>
+                                            <li><strong>Plasmids:</strong> Small rings of extra DNA.</li>
+                                            <li><strong>Cell Wall:</strong> Present, but NOT made of cellulose.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>`
+                    },
+                    {
+                        id: "specialised-cells",
+                        title: "3. Specialised Cells",
+                        icon: "fa-wand-magic-sparkles",
+                        content: `
+                            <div class="space-y-8 fade-in-up">
+                                <div class="text-center max-w-2xl mx-auto">
+                                    <h2 class="text-2xl font-bold text-gray-800 mb-2">Differentiation</h2>
+                                    <p class="text-gray-600">The process by which stem cells adapt to perform specific functions.</p>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mb-4 text-2xl">🩸</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Red Blood Cell</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Biconcave shape, no nucleus. Maximizes space for haemoglobin (oxygen).</p>
+                                    </div>
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4 text-2xl">🌱</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Root Hair Cell</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Long projection increases surface area for water & mineral absorption.</p>
+                                    </div>
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 text-2xl">⚡</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Neurone</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Long axon with myelin sheath insulation to transmit electrical impulses quickly.</p>
+                                    </div>
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mb-4 text-2xl">🧹</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Ciliated Cell</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Tiny hairs (cilia) beat rhythmically to move mucus out of lungs.</p>
+                                    </div>
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mb-4 text-2xl">☀️</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Palisade Cell</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Packed with chloroplasts, found at top of leaf for photosynthesis.</p>
+                                    </div>
+                                    <!-- NEW SPERM CELL -->
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mb-4 text-2xl">🏊</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Sperm Cell</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Tail for swimming, many mitochondria for energy to reach the egg.</p>
+                                    </div>
+                                </div>
+                            </div>`
+                    },
+                    {
+                        id: "magnification",
+                        title: "4. Size & Magnification",
+                        icon: "fa-ruler-combined",
+                        content: `
+                            <div class="grid lg:grid-cols-2 gap-12 fade-in-up items-center">
+                                <div class="order-2 lg:order-1 text-center">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-8">The Formula Triangle</h3>
+                                    <div class="triangle-container">
+                                        <div class="triangle-shape">
+                                            <div class="t-top">
+                                                <div class="t-cell"><span class="f-var">I</span><span class="f-desc" style="top:65%">Image Size</span></div>
+                                            </div>
+                                            <div class="t-bottom">
+                                                <div class="t-cell"><span class="f-var">A</span><span class="f-desc" style="bottom:15px">Actual Size</span></div>
+                                                <div class="t-divider"></div>
+                                                <div class="t-cell"><span class="f-var">M</span><span class="f-desc" style="bottom:15px">Mag.</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-10 p-4 glass-card rounded-xl inline-block">
+                                        <p class="text-gray-600 font-medium">Formula: <span class="text-blue-600 font-bold text-lg">M = I / A</span></p>
+                                    </div>
+                                    <div class="mt-6 flex justify-center gap-4 text-sm text-gray-500">
+                                        <div class="bg-white px-3 py-1 rounded shadow-sm border">mm × 1000 = μm</div>
+                                        <div class="bg-white px-3 py-1 rounded shadow-sm border">μm ÷ 1000 = mm</div>
+                                    </div>
+                                </div>
+
+                                <div class="order-1 lg:order-2 space-y-6">
+                                    <div class="glass-card p-6 rounded-2xl border-l-4 border-blue-500">
+                                        <h3 class="text-xl font-bold text-gray-800 mb-4">Variables</h3>
+                                        <div class="space-y-4">
+                                            <div class="flex items-start gap-3">
+                                                <div class="bg-blue-100 text-blue-700 font-bold w-8 h-8 rounded flex items-center justify-center shrink-0">I</div>
+                                                <div>
+                                                    <p class="font-bold text-gray-800">Image Size</p>
+                                                    <p class="text-sm text-gray-600">Size measured with a ruler on the diagram.</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3">
+                                                <div class="bg-blue-100 text-blue-700 font-bold w-8 h-8 rounded flex items-center justify-center shrink-0">A</div>
+                                                <div>
+                                                    <p class="font-bold text-gray-800">Actual Size</p>
+                                                    <p class="text-sm text-gray-600">Real size of the specimen (usually in μm).</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3">
+                                                <div class="bg-blue-100 text-blue-700 font-bold w-8 h-8 rounded flex items-center justify-center shrink-0">M</div>
+                                                <div>
+                                                    <p class="font-bold text-gray-800">Magnification</p>
+                                                    <p class="text-sm text-gray-600">How many times bigger the image is.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="glass-card p-6 rounded-3xl">
+                                        <h4 class="font-bold text-xl text-gray-800 mb-2">Microscopes</h4>
+                                        <ul class="text-gray-600 space-y-1 list-disc ml-4 text-sm">
+                                            <li><strong>Light Microscope:</strong> Lower magnification (x1500). Can see living cells.</li>
+                                            <li><strong>Electron Microscope:</strong> High magnification (x1,000,000+). Dead specimens only.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>`
+                    },
+                    {
+                        id: "transport",
+                        title: "5. Cell Transport",
+                        icon: "fa-truck-fast",
+                        content: `
+                            <div class="flex flex-col gap-6 fade-in-up">
+                                <div class="glass-card p-6 rounded-3xl border-l-[6px] border-teal-400 hover:pl-8 transition-all">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-xl font-bold text-gray-800">Diffusion</h3>
+                                            <p class="text-gray-600 mt-2">Net movement of particles from <span class="font-bold text-teal-600">High</span> to <span class="font-bold text-teal-600">Low</span> concentration.</p>
+                                            <p class="text-xs text-gray-500 mt-2 pt-2 border-t border-teal-100"><strong>Ex:</strong> Oxygen moving from lungs into blood.</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-xs font-bold">Passive</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1 text-right">Down gradient</p>
+                                </div>
+                                <div class="glass-card p-6 rounded-3xl border-l-[6px] border-blue-500 hover:pl-8 transition-all">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-xl font-bold text-gray-800">Osmosis</h3>
+                                            <p class="text-gray-600 mt-2">Diffusion of <span class="font-bold text-blue-600">WATER</span> through a <span class="italic">partially permeable membrane</span> from Dilute to Concentrated.</p>
+                                            <p class="text-xs text-gray-500 mt-2 pt-2 border-t border-blue-100"><strong>Ex:</strong> Water entering plant roots.</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">Passive</span>
+                                    </div>
+                                </div>
+                                <div class="glass-card p-6 rounded-3xl border-l-[6px] border-rose-500 hover:pl-8 transition-all">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-xl font-bold text-gray-800">Active Transport</h3>
+                                            <p class="text-gray-600 mt-2">Movement from <span class="font-bold text-rose-500">Low</span> to <span class="font-bold text-rose-500">High</span> concentration (Against gradient).</p>
+                                            <p class="text-sm text-rose-600 mt-2 font-semibold"><i class="fas fa-bolt"></i> Requires Energy (ATP) & Carrier Proteins.</p>
+                                            <p class="text-xs text-gray-500 mt-2 pt-2 border-t border-rose-100"><strong>Ex:</strong> Root hairs absorbing minerals from soil.</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-xs font-bold">Active</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1 text-left">Up gradient</p>
+                                </div>
+                            </div>`
+                    }
+                ]
+            },
+            vi: {
+                langBtn: "English",
+                footer: "Được thiết kế cho ôn tập Sinh học IGCSE Cambridge",
+                topics: [
+                    {
+                        id: "life",
+                        title: "1. Các Quá Trình Sống",
+                        icon: "fa-heart-pulse",
+                        content: `
+                            <div class="grid md:grid-cols-2 gap-8 fade-in-up">
+                                <div class="glass-card p-8 rounded-3xl">
+                                    <h2 class="text-4xl font-bold text-blue-600 mb-6 font-grotesk">MRS GREN</h2>
+                                    <ul class="mrs-gren-list text-gray-700">
+                                        <li><span class="mrs-gren-letter">M</span><span><strong>Vận động (Movement):</strong> Thay đổi vị trí hoặc địa điểm.</span></li>
+                                        <li><span class="mrs-gren-letter">R</span><span><strong>Hô hấp (Respiration):</strong> Phản ứng hóa học phân giải dinh dưỡng để giải phóng năng lượng.</span></li>
+                                        <li><span class="mrs-gren-letter">S</span><span><strong>Cảm ứng (Sensitivity):</strong> Phát hiện và phản hồi lại kích thích môi trường.</span></li>
+                                        <li><span class="mrs-gren-letter">G</span><span><strong>Sinh trưởng (Growth):</strong> Tăng kích thước và khối lượng khô vĩnh viễn.</span></li>
+                                        <li><span class="mrs-gren-letter">R</span><span><strong>Sinh sản (Reproduction):</strong> Tạo ra thế hệ mới cùng loài.</span></li>
+                                        <li><span class="mrs-gren-letter">E</span><span><strong>Bài tiết (Excretion):</strong> Loại bỏ chất thải độc hại (VD: CO₂, urê).</span></li>
+                                        <li><span class="mrs-gren-letter">N</span><span><strong>Dinh dưỡng (Nutrition):</strong> Lấy chất để tạo năng lượng và phát triển.</span></li>
+                                    </ul>
+                                </div>
+                                <div class="glass-card p-8 rounded-3xl border-l-8 border-red-400">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2"><i class="fas fa-bug text-red-500"></i> Virus có sống không?</h3>
+                                    <p class="text-gray-700 font-medium">Thường được coi là <span class="text-red-600 font-bold">KHÔNG sống</span> vì:</p>
+                                    <ul class="list-disc ml-5 mt-4 text-gray-600 space-y-2">
+                                        <li>Không thể tự sinh sản (phải nhờ tế bào chủ).</li>
+                                        <li>Không hô hấp, không sinh trưởng, không bài tiết.</li>
+                                        <li>Về cơ bản chỉ là vật chất di truyền trong vỏ protein.</li>
+                                    </ul>
+                                </div>
+                            </div>`
+                    },
+                    {
+                        id: "structure",
+                        title: "2. Cấu Trúc Tế Bào",
+                        icon: "fa-dna",
+                        content: `
+                            <div class="space-y-10 fade-in-up">
+                                <!-- Eukaryotic -->
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                                        <i class="fas fa-layer-group text-blue-500"></i> Tế Bào Nhân Thực (Eukaryotic)
+                                    </h3>
+                                    
+                                    <!-- Shared Organelles Box -->
+                                    <div class="glass-card p-6 rounded-3xl mb-6">
+                                        <h4 class="font-bold text-blue-600 mb-4">Bào quan chung (Động & Thực vật)</h4>
+                                        <ul class="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+                                            <li><strong>Nhân (Nucleus):</strong> Chứa DNA, điều khiển hoạt động tế bào.</li>
+                                            <li><strong>Tế bào chất (Cytoplasm):</strong> Dạng keo, nơi xảy ra phản ứng hóa học.</li>
+                                            <li><strong>Màng tế bào:</strong> Kiểm soát chất ra/vào.</li>
+                                            <li><strong>Ty thể (Mitochondria):</strong> Hô hấp hiếu khí (tạo năng lượng).</li>
+                                            <li><strong>Ribosome:</strong> Nơi tổng hợp protein.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="grid md:grid-cols-2 gap-8">
+                                        <!-- Animal -->
+                                        <div class="glass-card p-6 rounded-3xl text-center">
+                                            <h4 class="font-bold text-blue-600 mb-4">Tế Bào Động Vật</h4>
+                                            <div class="diagram-container mb-4">${svgAnimal}</div>
+                                            <p class="text-sm text-gray-500">Chỉ có các bào quan chung.</p>
+                                        </div>
+                                        <!-- Plant -->
+                                        <div class="glass-card p-6 rounded-3xl text-center border-green-200 border-2">
+                                            <h4 class="font-bold text-green-600 mb-4">Tế Bào Thực Vật</h4>
+                                            <div class="diagram-container mb-4">${svgPlant}</div>
+                                            <div class="text-left text-sm bg-green-50 p-3 rounded-xl">
+                                                <p class="font-bold text-green-800 mb-2">Thêm vào đó:</p>
+                                                <ul class="list-disc ml-4 text-green-900 space-y-1">
+                                                    <li><strong>Vách tế bào:</strong> Cellulose, giúp nâng đỡ.</li>
+                                                    <li><strong>Lục lạp:</strong> Chứa diệp lục để quang hợp.</li>
+                                                    <li><strong>Không bào lớn:</strong> Chứa dịch tế bào, duy trì áp suất.</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Prokaryotic -->
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                                        <i class="fas fa-capsules text-orange-500"></i> Tế Bào Nhân Sơ (Vi khuẩn)
+                                    </h3>
+                                    <div class="glass-card p-6 rounded-3xl max-w-2xl mx-auto text-center">
+                                        <h4 class="font-bold text-orange-600 mb-4">Cấu trúc Vi Khuẩn</h4>
+                                        <div class="diagram-container mb-4">${svgBacteria}</div>
+                                        <ul class="text-left text-sm text-gray-600 space-y-2 max-w-md mx-auto list-disc">
+                                            <li><strong>Không có nhân:</strong> DNA dạng vòng trần trôi nổi trong TBC.</li>
+                                            <li><strong>Plasmid:</strong> Các vòng DNA nhỏ phụ trợ.</li>
+                                            <li><strong>Vách tế bào:</strong> Có, nhưng KHÔNG làm từ cellulose.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>`
+                    },
+                    {
+                        id: "specialised-cells",
+                        title: "3. Tế Bào Chuyên Hóa",
+                        icon: "fa-wand-magic-sparkles",
+                        content: `
+                            <div class="space-y-8 fade-in-up">
+                                <div class="text-center max-w-2xl mx-auto">
+                                    <h2 class="text-2xl font-bold text-gray-800 mb-2">Sự Biệt Hóa</h2>
+                                    <p class="text-gray-600">Quá trình tế bào gốc thích nghi để thực hiện chức năng cụ thể.</p>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mb-4 text-2xl">🩸</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Hồng cầu</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Hình đĩa lõm, không nhân. Tối đa hóa không gian chứa haemoglobin (oxy).</p>
+                                    </div>
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4 text-2xl">🌱</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Tế bào lông hút</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Kéo dài để tăng diện tích bề mặt hấp thụ nước & khoáng.</p>
+                                    </div>
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 text-2xl">⚡</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Tế bào thần kinh</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Dài, có bao myelin cách điện để truyền xung điện nhanh.</p>
+                                    </div>
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mb-4 text-2xl">🧹</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Tế bào lông rung</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Lông nhỏ (cilia) chuyển động đẩy chất nhầy khỏi phổi.</p>
+                                    </div>
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mb-4 text-2xl">☀️</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Tế bào mô giậu</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Chứa nhiều lục lạp, nằm ở mặt trên lá để quang hợp.</p>
+                                    </div>
+                                    <!-- NEW SPERM CELL (VI) -->
+                                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mb-4 text-2xl">🏊</div>
+                                        <h4 class="font-bold text-lg text-gray-800">Tinh trùng</h4>
+                                        <p class="text-sm text-gray-600 mt-2">Có đuôi để bơi, nhiều ty thể tạo năng lượng để gặp trứng.</p>
+                                    </div>
+                                </div>
+                            </div>`
+                    },
+                    {
+                        id: "magnification",
+                        title: "4. Kích Thước & Phóng Đại",
+                        icon: "fa-ruler-combined",
+                        content: `
+                            <div class="grid lg:grid-cols-2 gap-12 fade-in-up items-center">
+                                <div class="order-2 lg:order-1 text-center">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-8">Tam Giác Công Thức</h3>
+                                    <div class="triangle-container">
+                                        <div class="triangle-shape">
+                                            <div class="t-top">
+                                                <div class="t-cell"><span class="f-var">I</span><span class="f-desc" style="top:65%">Ảnh (Image)</span></div>
+                                            </div>
+                                            <div class="t-bottom">
+                                                <div class="t-cell"><span class="f-var">A</span><span class="f-desc" style="bottom:15px">Thật</span></div>
+                                                <div class="t-divider"></div>
+                                                <div class="t-cell"><span class="f-var">M</span><span class="f-desc" style="bottom:15px">P.Đại</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-10 p-4 glass-card rounded-xl inline-block">
+                                        <p class="text-gray-600 font-medium">Công thức: <span class="text-blue-600 font-bold text-lg">M = I / A</span></p>
+                                    </div>
+                                    <div class="mt-6 flex justify-center gap-4 text-sm text-gray-500">
+                                        <div class="bg-white px-3 py-1 rounded shadow-sm border">mm × 1000 = μm</div>
+                                        <div class="bg-white px-3 py-1 rounded shadow-sm border">μm ÷ 1000 = mm</div>
+                                    </div>
+                                </div>
+
+                                <div class="order-1 lg:order-2 space-y-6">
+                                    <div class="glass-card p-6 rounded-2xl border-l-4 border-blue-500">
+                                        <h3 class="text-xl font-bold text-gray-800 mb-4">Giải Thích Đại Lượng</h3>
+                                        <div class="space-y-4">
+                                            <div class="flex items-start gap-3">
+                                                <div class="bg-blue-100 text-blue-700 font-bold w-8 h-8 rounded flex items-center justify-center shrink-0">I</div>
+                                                <div>
+                                                    <p class="font-bold text-gray-800">Image Size (Kích thước ảnh)</p>
+                                                    <p class="text-sm text-gray-600">Là kích thước bạn đo được bằng thước kẻ trên giấy hoặc màn hình.</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3">
+                                                <div class="bg-blue-100 text-blue-700 font-bold w-8 h-8 rounded flex items-center justify-center shrink-0">A</div>
+                                                <div>
+                                                    <p class="font-bold text-gray-800">Actual Size (Kích thước thật)</p>
+                                                    <p class="text-sm text-gray-600">Là kích thước thực tế của mẫu vật (thường rất nhỏ, đơn vị μm).</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3">
+                                                <div class="bg-blue-100 text-blue-700 font-bold w-8 h-8 rounded flex items-center justify-center shrink-0">M</div>
+                                                <div>
+                                                    <p class="font-bold text-gray-800">Magnification (Độ phóng đại)</p>
+                                                    <p class="text-sm text-gray-600">Hình ảnh lớn gấp bao nhiêu lần vật thật (VD: x400).</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="glass-card p-6 rounded-3xl">
+                                        <h4 class="font-bold text-xl text-gray-800 mb-2">Các Loại Kính Hiển Vi</h4>
+                                        <ul class="text-gray-600 space-y-1 list-disc ml-4 text-sm">
+                                            <li><strong>Quang học:</strong> Độ phóng đại thấp (x1500). Xem được tế bào sống.</li>
+                                            <li><strong>Điện tử:</strong> Độ phóng đại rất cao (x1,000,000+). Chỉ xem mẫu vật chết.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>`
+                    },
+                    {
+                        id: "transport",
+                        title: "5. Vận Chuyển Chất",
+                        icon: "fa-truck-fast",
+                        content: `
+                            <div class="flex flex-col gap-6 fade-in-up">
+                                <div class="glass-card p-6 rounded-3xl border-l-[6px] border-teal-400 hover:pl-8 transition-all">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-xl font-bold text-gray-800">Khuếch tán (Diffusion)</h3>
+                                            <p class="text-gray-600 mt-2">Di chuyển từ nồng độ <span class="font-bold text-teal-600">Cao</span> đến <span class="font-bold text-teal-600">Thấp</span>.</p>
+                                            <p class="text-xs text-gray-500 mt-2 pt-2 border-t border-teal-100"><strong>VD:</strong> Oxy khuếch tán từ phổi vào máu.</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-xs font-bold">Thụ động</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1 text-right">Xuôi chiều gradient</p>
+                                </div>
+                                <div class="glass-card p-6 rounded-3xl border-l-[6px] border-blue-500 hover:pl-8 transition-all">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-xl font-bold text-gray-800">Thẩm thấu (Osmosis)</h3>
+                                            <p class="text-gray-600 mt-2">Khuếch tán của <span class="font-bold text-blue-600">NƯỚC</span> qua <span class="italic">màng bán thấm</span> từ Loãng đến Đặc.</p>
+                                            <p class="text-xs text-gray-500 mt-2 pt-2 border-t border-blue-100"><strong>VD:</strong> Nước đi vào tế bào lông hút.</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">Thụ động</span>
+                                    </div>
+                                </div>
+                                <div class="glass-card p-6 rounded-3xl border-l-[6px] border-rose-500 hover:pl-8 transition-all">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-xl font-bold text-gray-800">Vận chuyển chủ động</h3>
+                                            <p class="text-gray-600 mt-2">Di chuyển từ nồng độ <span class="font-bold text-rose-500">Thấp</span> đến <span class="font-bold text-rose-500">Cao</span> (Ngược chiều).</p>
+                                            <p class="text-sm text-rose-600 mt-2 font-semibold"><i class="fas fa-bolt"></i> Cần Năng lượng (ATP) & Protein vận chuyển.</p>
+                                            <p class="text-xs text-gray-500 mt-2 pt-2 border-t border-rose-100"><strong>VD:</strong> Rễ cây hấp thụ khoáng chất từ đất.</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-xs font-bold">Chủ động</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1 text-left">Ngược chiều gradient</p>
+                                </div>
+                            </div>`
+                    }
+                ]
+            }
+        };
+
+        let currentLang = 'vi';
+        let currentTopicIndex = 0;
+
+        function init() {
+            render();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'vi' : 'en';
+            render();
+        }
+
+        function switchTopic(index) {
+            currentTopicIndex = index;
+            renderContent();
+            updateActiveTab();
+        }
+
+        function render() {
+            const langData = data[currentLang];
+            document.getElementById('lang-btn-text').textContent = langData.langBtn;
+            document.getElementById('footer-text').textContent = langData.footer;
+            renderTabs(langData.topics);
+            renderContent();
+        }
+
+        function renderTabs(topics) {
+            const tabContainer = document.getElementById('topic-tabs');
+            tabContainer.innerHTML = '';
+            topics.forEach((topic, index) => {
+                const btn = document.createElement('button');
+                btn.className = `modern-tab whitespace-nowrap py-3 px-2 text-sm sm:text-base font-medium transition-colors duration-300 ${index === currentTopicIndex ? 'active' : 'text-gray-500 hover:text-gray-800'}`;
+                btn.innerHTML = `<i class="fas ${topic.icon} mr-2"></i>${topic.title}`;
+                btn.onclick = () => switchTopic(index);
+                tabContainer.appendChild(btn);
+            });
+        }
+
+        function renderContent() {
+            const topic = data[currentLang].topics[currentTopicIndex];
+            const contentArea = document.getElementById('content-area');
+            contentArea.innerHTML = ''; 
+            const wrapper = document.createElement('div');
+            wrapper.className = 'fade-in-up';
+            wrapper.innerHTML = `
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="p-3 bg-white rounded-xl shadow-sm text-blue-600">
+                        <i class="fas ${topic.icon} text-2xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900 tracking-tight" style="font-family: 'Space Grotesk'">${topic.title}</h2>
+                </div>
+                ${topic.content}
+            `;
+            contentArea.appendChild(wrapper);
+        }
+
+        function updateActiveTab() {
+            const buttons = document.querySelectorAll('.modern-tab');
+            buttons.forEach((btn, idx) => {
+                if (idx === currentTopicIndex) {
+                    btn.classList.add('active');
+                    btn.classList.remove('text-gray-500');
+                } else {
+                    btn.classList.remove('active');
+                    btn.classList.add('text-gray-500');
+                }
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>
